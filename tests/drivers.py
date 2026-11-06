@@ -84,10 +84,12 @@ class NewSystemDriver:
     name = "new"
 
     def __init__(self, tmp_path):
-        from lms import library
+        from lms.cli import ConsoleUI
         from lms.models import Member
-        self.app = library
+        from lms.services import LibraryService
         self.db = self.open_storage(tmp_path)
+        self.service = LibraryService(self.db)
+        self.ui = ConsoleUI(self.service)
         with self.db.transaction():
             for member in (("S1", "Ali", "ACTIVE"), ("S2", "Sara", "ACTIVE")):
                 self.db.members.add(Member(*member))
@@ -102,15 +104,18 @@ class NewSystemDriver:
 
     # --- operations under test -------------------------------------------
     def search(self, text):
-        books = self.app.search_books(self.db, text)
-        return [(b.id, b.title, b.author,
-                 self.db.books.count_copies(b.id)[0] > 0) for b in books]
+        results = self.ui.show_search(text)
+        return [(r.book.id, r.book.title, r.book.author, r.is_available)
+                for r in results]
 
     def borrow(self, member_id, book_id):
-        return self.app.borrow(self.db, member_id, book_id)
+        return self.ui.show_borrow(member_id, book_id)
 
     def return_book(self, member_id, book_id):
-        return self.app.return_book(self.db, member_id, book_id)
+        return self.ui.show_return(member_id, book_id)
+
+    def add_copy(self, book_id):
+        return self.ui.show_add_copy(book_id)
 
     # --- test set-up helpers ---------------------------------------------
     def add_member(self, member_id, name, status):

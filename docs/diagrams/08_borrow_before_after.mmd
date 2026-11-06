@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph BEFORE["Before (legacy): borrow() – 67 lines, CC 6, 5 SQL statements, prints"]
+        direction LR
+        a1["SELECT member<br/>check exists + ACTIVE"] --> a2["SELECT book<br/>check exists + available"] --> a3["SELECT COUNT loans<br/>check < 3"] --> a4["INSERT loan<br/>UPDATE book<br/>COMMIT + print"]
+    end
+    subgraph AFTER["After (refactored): LibraryService.borrow() – 7 lines, CC 2"]
+        direction LR
+        b1["borrow()"] --> b2["_borrowing_error()"]
+        b2 --> b3["_member_error()"]
+        b2 --> b4["_book_error()"]
+        b2 --> b5["_limit_error()<br/>uses LoanPolicy"]
+        b1 --> b6["_lend_available_copy()<br/>uses repositories"]
+        b1 --> b7["returns Result<br/>ConsoleUI prints it"]
+    end
+    BEFORE ~~~ AFTER

@@ -38,4 +38,14 @@ Run the tests:  `python -m pytest`
 * `tools/migrate_legacy_db.py` copies data from the legacy `library.db`.
 * Analysis and design: `docs/phase2_maintenance.md`.
 
-Run the new system: `python -m lms.library`
+
+## Version 04 – Refactored borrowing module
+
+* R1 `borrow()` decomposed into small steps (`lms/services.py`)
+* R2 rules as named values: `LoanPolicy`, `MemberStatus` (`lms/policy.py`)
+* R3 business logic separated from the console UI (`lms/cli.py`);
+  non-numeric input no longer crashes the program
+* R4 `LibraryService(db, policy, clock)` with injected dependencies
+* Details: `docs/phase3_refactoring.md`
+
+Run the system: `python main.py`

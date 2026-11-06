@@ -6,8 +6,9 @@ Reports, per analysed code base:
   * LOC  - physical lines, source lines (SLOC), comment and blank lines
   * number of functions/methods and classes
   * McCabe cyclomatic complexity (CC) per function, average and maximum
-  * DB dependencies - modules importing a database library, and functions
-    that talk to the database directly (SQL strings / cursor / session calls)
+  * DB dependencies - modules importing a database library, functions
+    that talk to the database directly (SQL strings or connection/cursor
+    calls), and how many of those lie OUTSIDE the storage layer
 
 Cyclomatic complexity is counted the same way radon does it:
   CC = 1 + one for each if/elif, for, while, except, with-less boolean
@@ -20,17 +21,14 @@ import pathlib
 import sys
 
 DB_MODULES = {"sqlite3", "sqlalchemy"}
-DB_CALLS = {"execute", "executemany", "cursor", "commit", "fetchone",
-            "fetchall", "query", "scalars", "scalar", "add", "flush",
-            "select", "connect", "create_engine"}
+# Calls that only make sense on a database connection / cursor.
+DB_CALLS = {"execute", "executemany", "executescript", "cursor", "commit",
+            "rollback", "fetchone", "fetchall", "connect"}
 
 
 def cyclomatic_complexity(func):
     cc = 1
-    for node in ast.walk(func):
-        if node is not func and isinstance(
-                node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            continue  # nested definitions are measured on their own
+    for node in _own_nodes(func):   # nested definitions are measured alone
         if isinstance(node, (ast.If, ast.For, ast.While, ast.AsyncFor,
                              ast.IfExp, ast.Assert, ast.ExceptHandler)):
             cc += 1
@@ -143,7 +141,13 @@ def analyse(paths):
             "modules_importing_db": sum(1 for f in files if f["db_imports"]),
             "functions_with_direct_db_access":
                 sum(1 for f in funcs if f["db"]),
+            "db_access_outside_storage_layer":
+                sum(1 for fi in files if "storage" not in fi["file"]
+                    for f in fi["functions"] if f["db"]),
             "embedded_sql_statements": sum(f["sql"] for f in funcs),
+            "sql_outside_storage_layer":
+                sum(f["sql"] for fi in files if "storage" not in fi["file"]
+                    for f in fi["functions"]),
         },
     }
 

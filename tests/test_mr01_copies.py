@@ -64,7 +64,7 @@ def test_librarian_can_add_a_new_copy(system, capsys):
     system.add_member("S3", "Omar", "ACTIVE")
     system.borrow("S1", 20)
     system.borrow("S2", 20)
-    assert system.app.add_copy(system.db, 20) is True
+    assert system.add_copy(20) is True
     assert "Copy 3 added" in capsys.readouterr().out
     assert system.borrow("S3", 20) is True
 
