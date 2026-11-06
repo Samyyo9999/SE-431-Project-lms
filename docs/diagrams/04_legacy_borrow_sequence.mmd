@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor User
+    participant main as main()
+    participant borrow as borrow()
+    participant db as library.db
+    User->>main: choice 2, member id, book id
+    main->>borrow: borrow(db, member_id, int(book_id))
+    borrow->>db: SELECT id,status FROM members
+    alt member missing or not ACTIVE
+        borrow-->>User: print error, return False
+    end
+    borrow->>db: SELECT available FROM books
+    alt book missing or available = 0
+        borrow-->>User: print error, return False
+    end
+    borrow->>db: SELECT COUNT(*) FROM loans WHERE returned=0
+    alt count >= 3
+        borrow-->>User: "Borrowing limit reached", return False
+    end
+    borrow->>db: INSERT INTO loans (... due = today + 14 days)
+    borrow->>db: UPDATE books SET available=0
+    borrow->>db: COMMIT
+    borrow-->>User: "Book borrowed. Due: <date>", return True

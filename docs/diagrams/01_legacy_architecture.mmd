@@ -1,0 +1,23 @@
+flowchart TB
+    U([Librarian / Member<br/>at the console]) --> MAIN
+
+    subgraph SCRIPT["library_legacy.py  (single module, no layers)"]
+        direction TB
+        MAIN["main()<br/>menu loop + input parsing"]
+        SETUP["setup()<br/>create schema + seed data"]
+        SEARCH["search_books()<br/>SQL + business rule + print"]
+        BORROW["borrow()<br/>SQL + 4 rules + print"]
+        RETURN["return_book()<br/>SQL + fine rule + print"]
+        MAIN --> SETUP
+        MAIN --> SEARCH
+        MAIN --> BORROW
+        MAIN --> RETURN
+    end
+
+    SETUP -- "raw SQL (sqlite3)" --> DB[(library.db<br/>SQLite)]
+    SEARCH -- "raw SQL" --> DB
+    BORROW -- "raw SQL" --> DB
+    RETURN -- "raw SQL" --> DB
+
+    classDef mixed fill:#fde2e1,stroke:#c0392b,color:#000;
+    class SEARCH,BORROW,RETURN mixed;

@@ -17,3 +17,12 @@ and quality evaluation.
 
 Run the system: `python legacy/library_legacy.py`
 Run the tests:  `python -m pytest`
+
+## Version 02 – Program comprehension analysis
+
+* `docs/phase1_comprehension.md` – requirements trace, business rules,
+  schema, architecture, responsibility table, dependency analysis, code
+  smells, defects and baseline metrics.
+* `docs/diagrams/` – Mermaid sources (`.mmd`) and rendered images.
+* `tools/metrics.py` – metrics script (LOC, functions, classes, cyclomatic
+  complexity, DB dependencies). Baseline: `docs/metrics/legacy_metrics.txt`.

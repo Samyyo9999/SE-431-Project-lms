@@ -1,0 +1,21 @@
+
+legacy/library_legacy.py  LOC=214 SLOC=170 classes=0 db_imports=['sqlite3']
+   setup                        line 5    LOC 55   CC 1   DB SQL=8
+   search_books                 line 60   LOC 16   CC 2   DB SQL=1
+   borrow                       line 76   LOC 67   CC 6   DB SQL=5
+   return_book                  line 143  LOC 39   CC 4   DB SQL=3
+   main                         line 182  LOC 31   CC 6   
+
+SUMMARY
+   modules                            1
+   loc                                214
+   sloc                               170
+   functions                          5
+   classes                            0
+   cc_total                           19
+   cc_average                         3.8
+   cc_max                             6
+   cc_max_function                    borrow
+   modules_importing_db               1
+   functions_with_direct_db_access    4
+   embedded_sql_statements            17

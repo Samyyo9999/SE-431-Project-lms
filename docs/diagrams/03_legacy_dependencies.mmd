@@ -1,0 +1,13 @@
+flowchart LR
+    MAIN[main] --> SETUP["setup<br/>(creates + seeds all 3 tables)"]
+    MAIN --> SEARCH[search_books]
+    MAIN --> BORROW[borrow]
+    MAIN --> RETURN[return_book]
+    SETUP ==> DBALL[(members · books · loans)]
+
+    SEARCH -- R --> B[(books)]
+    BORROW -- R --> M[(members)]
+    BORROW -- "R / W" --> B
+    BORROW -- "R / W" --> L[(loans)]
+    RETURN -- "R / W" --> L
+    RETURN -- W --> B
