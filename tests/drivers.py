@@ -73,4 +73,84 @@ class LegacyDriver:
         self.db.close()
 
 
-DRIVERS = [LegacyDriver]
+class NewSystemDriver:
+    """Drives the re-engineered system (package `lms`).
+
+    It starts from the same data set as the legacy setup() – 2 members and
+    3 books with ONE copy each – so results are directly comparable.
+    Subclasses choose the storage implementation (MR-02).
+    """
+
+    name = "new"
+
+    def __init__(self, tmp_path):
+        from lms import library
+        from lms.models import Member
+        self.app = library
+        self.db = self.open_storage(tmp_path)
+        with self.db.transaction():
+            for member in (("S1", "Ali", "ACTIVE"), ("S2", "Sara", "ACTIVE")):
+                self.db.members.add(Member(*member))
+        for book in ((1, "Clean Code", "Robert Martin"),
+                     (2, "Refactoring", "Martin Fowler"),
+                     (3, "Design Patterns", "Gamma et al.")):
+            self.add_book(*book)
+        self._Member = Member
+
+    def open_storage(self, tmp_path):
+        raise NotImplementedError
+
+    # --- operations under test -------------------------------------------
+    def search(self, text):
+        books = self.app.search_books(self.db, text)
+        return [(b.id, b.title, b.author,
+                 self.db.books.count_copies(b.id)[0] > 0) for b in books]
+
+    def borrow(self, member_id, book_id):
+        return self.app.borrow(self.db, member_id, book_id)
+
+    def return_book(self, member_id, book_id):
+        return self.app.return_book(self.db, member_id, book_id)
+
+    # --- test set-up helpers ---------------------------------------------
+    def add_member(self, member_id, name, status):
+        with self.db.transaction():
+            self.db.members.add(self._Member(member_id, name, status))
+
+    def add_book(self, book_id, title, author, copies=1):
+        from lms.models import Book
+        with self.db.transaction():
+            self.db.books.add(Book(book_id, title, author))
+            for _ in range(copies):
+                self.db.books.add_copy(book_id)
+
+    def make_loan_overdue(self, member_id, book_id, days):
+        with self.db.transaction():
+            loan = self.db.loans.find_active(member_id, book_id)
+            loan.due_date = datetime.now() - timedelta(days=days, hours=1)
+            self.db.loans.save(loan)
+
+    def close(self):
+        self.db.close()
+
+
+class SqliteDriver(NewSystemDriver):
+    name = "new-sqlite"
+
+    def open_storage(self, tmp_path):
+        from lms.database import open_database
+        return open_database({"backend": "sqlite",
+                              "sqlite_path": str(tmp_path / "lms.db")})
+
+
+class JsonDriver(NewSystemDriver):
+    name = "new-json"
+
+    def open_storage(self, tmp_path):
+        from lms.database import open_database
+        return open_database({"backend": "json",
+                              "json_path": str(tmp_path / "lms.json")})
+
+
+DRIVERS = [LegacyDriver, SqliteDriver, JsonDriver]
+NEW_DRIVERS = [SqliteDriver, JsonDriver]

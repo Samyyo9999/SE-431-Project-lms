@@ -26,3 +26,16 @@ Run the tests:  `python -m pytest`
 * `docs/diagrams/` – Mermaid sources (`.mmd`) and rendered images.
 * `tools/metrics.py` – metrics script (LOC, functions, classes, cyclomatic
   complexity, DB dependencies). Baseline: `docs/metrics/legacy_metrics.txt`.
+
+## Version 03 – Maintenance requests MR-01 and MR-02
+
+* **MR-01 (multiple copies)** – a book (title) now has one or more physical
+  copies (`book_copies`); a loan is for one copy; the fine is stored.
+* **MR-02 (replace the database implementation)** – all data access moved
+  behind repository interfaces (`lms/storage/base.py`) with two
+  interchangeable implementations: SQLite (`lms.db`) and a JSON file
+  (`lms.json`). Choose one line in `config.ini`: `backend = sqlite | json`.
+* `tools/migrate_legacy_db.py` copies data from the legacy `library.db`.
+* Analysis and design: `docs/phase2_maintenance.md`.
+
+Run the new system: `python -m lms.library`

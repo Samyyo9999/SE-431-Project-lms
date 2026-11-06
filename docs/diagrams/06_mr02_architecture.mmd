@@ -1,0 +1,19 @@
+flowchart TB
+    U([User at console]) --> MAIN
+    subgraph APP["lms/library.py – business functions (same names, messages, results)"]
+        MAIN["main()"] --> SEARCH["search_books()"] & BORROW["borrow()"] & RETURN["return_book()"]
+    end
+    subgraph DATA["NEW data-access layer (MR-02)"]
+        IF["Repository interfaces – lms/storage/base.py<br/>(work on domain objects from lms/models.py)<br/>MemberRepository · BookRepository · LoanRepository · Database"]
+        SQL["SQLite implementation<br/>lms/storage/sqlite_backend.py"]
+        JSON["JSON-file implementation<br/>lms/storage/json_backend.py"]
+    end
+    CONF["config.ini<br/>backend = sqlite | json"] -.-> FACT["lms/database.py<br/>open_database()"]
+    FACT -. creates .-> SQL & JSON
+    SEARCH & BORROW & RETURN -- "no SQL" --> IF
+    IF -. implemented by .-> SQL
+    IF -. implemented by .-> JSON
+    SQL --> DB1[(lms.db)]
+    JSON --> DB2[(lms.json)]
+    classDef new fill:#e8f4fd,stroke:#2e86c1,color:#000;
+    class IF,SQL,JSON,FACT,CONF new;

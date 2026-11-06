@@ -1,0 +1,30 @@
+erDiagram
+    MEMBERS ||--o{ LOANS : borrows
+    BOOKS ||--|{ BOOK_COPIES : "has 1..n"
+    BOOK_COPIES ||--o{ LOANS : "is lent in"
+    MEMBERS {
+        TEXT id PK
+        TEXT name
+        TEXT status
+    }
+    BOOKS {
+        INTEGER id PK
+        TEXT title
+        TEXT author
+    }
+    BOOK_COPIES {
+        INTEGER id PK
+        INTEGER book_id FK
+        INTEGER copy_number
+        BOOLEAN available
+    }
+    LOANS {
+        INTEGER id PK
+        TEXT member_id FK
+        INTEGER copy_id FK
+        DATETIME borrow_date
+        DATETIME due_date
+        BOOLEAN returned
+        DATETIME return_date "new"
+        INTEGER fine "new - fine is now stored"
+    }
