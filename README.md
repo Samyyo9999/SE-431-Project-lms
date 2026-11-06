@@ -49,3 +49,9 @@ Run the tests:  `python -m pytest`
 * Details: `docs/phase3_refactoring.md`
 
 Run the system: `python main.py`
+
+## Version 05 – Equipment Borrowing System analysis for reuse
+
+* `docs/phase4_reuse.md` – common and variable features of the LMS and an
+  Equipment Borrowing System, feature model, and a reusable domain
+  architecture (Borrowing Core + variation points).
