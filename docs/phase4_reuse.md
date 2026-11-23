@@ -45,7 +45,9 @@ Product Lines*, 2002).
 | V10 | Storage technology | SQLite / JSON | any | alternative | repository implementations (MR-02) |
 | V11 | User interface | console | web or console | alternative | UI layer (R3) |
 
-Feature model: `diagrams/09_feature_model.mmd`.
+![Feature model](diagrams/09_feature_model.png)
+
+(editable source: `diagrams/09_feature_model.drawio`)
 
 **Observation.** Roughly 9 of the 20 features are common, and every variable
 feature can be expressed as a *value* or a *pluggable object* – none needs
@@ -54,21 +56,9 @@ for a shared core.
 
 ## 4.3 Proposed reusable domain architecture
 
-```mermaid
-flowchart TB
-    subgraph APPS["Application engineering"]
-        LMS["LMS product<br/>LibraryPolicy · ConsoleUI"]
-        EBS["EBS product<br/>EquipmentPolicy · RoleRule · ApprovalRule · ConditionCheck"]
-    end
-    subgraph CORE["Domain engineering – Borrowing Core"]
-        SVC["BorrowingService"] --> VP1{{"VP1 BorrowingPolicy"}} & VP2{{"VP2 EligibilityRules"}} & VP3{{"VP3 ReturnCheck"}}
-        SVC --> REPO["Repository interfaces"] -.-> VP4{{"VP4 Storage"}}
-        SVC -.-> MODEL["Borrower · ResourceType · ResourceItem · Loan"]
-    end
-    LMS --> CORE
-    EBS --> CORE
-```
-(`diagrams/10_domain_architecture.mmd`)
+![Reusable domain architecture](diagrams/10_domain_architecture.png)
+
+(editable source: `diagrams/10_domain_architecture.drawio`)
 
 **Borrowing Core (built once)**
 * *Domain model* – `Borrower`, `ResourceType` (book title / equipment

@@ -18,4 +18,6 @@ SUMMARY
    cc_max_function                    borrow
    modules_importing_db               1
    functions_with_direct_db_access    4
+   db_access_outside_storage_layer    4
    embedded_sql_statements            17
+   sql_outside_storage_layer          17

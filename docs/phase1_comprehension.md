@@ -38,39 +38,21 @@ All six requirements are covered by at least one characterization test.
 ## 1.3 Database schema
 
 Three tables, no foreign keys, dates stored as ISO text, booleans as 0/1
-integers (see `diagrams/02_legacy_schema.mmd`).
+integers.
 
-```mermaid
-erDiagram
-    MEMBERS { TEXT id PK
-              TEXT name
-              TEXT status }
-    BOOKS   { INTEGER id PK
-              TEXT title
-              TEXT author
-              INTEGER available }
-    LOANS   { INTEGER id PK
-              TEXT member_id
-              INTEGER book_id
-              TEXT borrow_date
-              TEXT due_date
-              INTEGER returned }
-    MEMBERS ||..o{ LOANS : "implied only"
-    BOOKS   ||..o{ LOANS : "implied only"
-```
+![Legacy database schema](diagrams/02_legacy_schema.png)
+
+(editable source: `diagrams/02_legacy_schema.drawio`)
 
 ## 1.4 Current architecture
 
 The system is a single procedural module with no layers: every operation
 mixes **presentation** (`print`/`input`), **business rules** and **data
-access** (raw SQL). See `diagrams/01_legacy_architecture.mmd`.
+access** (raw SQL).
 
-```mermaid
-flowchart TB
-    U([User at console]) --> MAIN["main() – menu loop"]
-    MAIN --> SETUP["setup()"] & SEARCH["search_books()"] & BORROW["borrow()"] & RETURN["return_book()"]
-    SETUP & SEARCH & BORROW & RETURN -- "raw SQL" --> DB[(library.db)]
-```
+![Legacy architecture](diagrams/01_legacy_architecture.png)
+
+(editable source: `diagrams/01_legacy_architecture.drawio`)
 
 ## 1.5 Module / function responsibility table
 
@@ -84,18 +66,11 @@ flowchart TB
 
 ## 1.6 Dependency analysis
 
-**Call graph and table access** (`diagrams/03_legacy_dependencies.mmd`):
+**Call graph and table access**:
 
-```mermaid
-flowchart LR
-    MAIN[main] --> SETUP[setup] & SEARCH[search_books] & BORROW[borrow] & RETURN[return_book]
-    SEARCH -- R --> B[(books)]
-    BORROW -- R --> M[(members)]
-    BORROW -- R/W --> B
-    BORROW -- R/W --> L[(loans)]
-    RETURN -- R/W --> L
-    RETURN -- W --> B
-```
+![Call graph and table access](diagrams/03_legacy_dependencies.png)
+
+(editable source: `diagrams/03_legacy_dependencies.drawio`)
 
 **Function × table matrix (C = create, R = read, W = write)**
 
@@ -119,7 +94,15 @@ flowchart LR
   `borrow()`, `return_book()` and `search_books()`.
 * Functions communicate through positional tuples (`member[1]`, `loan[0]`),
   so they depend on the exact column order of every `SELECT`.
-* Control/data flow of `borrow()`: `diagrams/04_legacy_borrow_sequence.mmd`.
+
+**Data flow of `borrow()`** (user input → checks → database → output):
+
+![Data flow of borrow()](diagrams/04_legacy_borrow_dataflow.png)
+
+(editable source: `diagrams/04_legacy_borrow_dataflow.drawio`)
+
+Every step of the flow reads or writes the database directly, and each
+failed check ends the flow with a printed message.
 
 ## 1.7 Code smells
 

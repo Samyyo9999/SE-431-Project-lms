@@ -85,7 +85,9 @@ checks keep the legacy order (tests `test_member_is_checked_before_book`,
 | After MR-02 (commit 03) | 39 | 6 | 0 | yes |
 | Refactored (commit 04) | 7 | 2 | 0 | no |
 
-Diagram: `diagrams/08_borrow_before_after.mmd`.
+![borrow() before and after](diagrams/08_borrow_before_after.png)
+
+(editable source: `diagrams/08_borrow_before_after.drawio`)
 
 ---
 
@@ -128,8 +130,9 @@ capturing console output. The menu also crashed on a non-numeric book id.
   "Book ID must be a number" instead of crashing (legacy defect 1).
 
 **Behaviour preserved.** All 19 behaviour tests now go through `ConsoleUI`
-and see identical output. The only intentional difference is the fixed
-crash.
+and see identical output. The only visible change made by the refactoring
+is the fixed crash. (The copy counts in search results and menu option 5
+were added earlier, on purpose, by MR-01.)
 
 ---
 
@@ -155,4 +158,6 @@ receives everything it needs. `main.py` wires the layers together: storage
 | New refactoring tests (`tests/test_refactoring.py`) | all pass (10) |
 | Total | 95 tests pass |
 
-Final architecture: `diagrams/07_final_architecture.mmd`.
+![Final layered architecture](diagrams/07_final_architecture.png)
+
+(editable source: `diagrams/07_final_architecture.drawio`)

@@ -53,12 +53,18 @@ Estimated impact: 4 of 5 functions, 2 of 3 tables + 1 new table.
 * Separate the *title* (`Book`) from the *physical item* (`BookCopy`), a 1-to-many relation.
 * A title is available when at least one of its copies is available.
 * Borrowing picks the lowest-numbered available copy, so the member still
-  borrows "book 1" exactly as before – the user interface does not change.
+  borrows "book 1" exactly as before – the borrow and return dialogue does
+  not change.
+* Two visible additions come with this request: search results now show the
+  copy counts (for example "(2 of 3 copies)"), and the menu has a new
+  option 5, "Add book copy".
 * Returning finds the member's open loan on any copy of that title.
 * All other rules (R1, R2, R4, R5, R6) stay identical; the behaviour tests
   from commit 01 must still pass on single-copy books.
 
-Schema: `diagrams/05_mr01_schema.mmd`.
+![Schema after MR-01](diagrams/05_mr01_schema.png)
+
+(editable source: `diagrams/05_mr01_schema.drawio`)
 
 ---
 
@@ -119,7 +125,9 @@ Estimated impact: 4 of 5 functions + the global constant, 3 of 3 tables.
 * Business functions keep their names, parameters, messages and return
   values – the business functionality is unchanged.
 
-Architecture after MR-02: `diagrams/06_mr02_architecture.mmd`.
+![Architecture after MR-02](diagrams/06_mr02_architecture.png)
+
+(editable source: `diagrams/06_mr02_architecture.drawio`)
 
 **Evidence that the implementation was really replaced and behaviour is
 unchanged**: the same 19 behaviour tests pass on the legacy system, on the

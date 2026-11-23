@@ -1,0 +1,138 @@
+
+lms/__init__.py  LOC=1 SLOC=1 classes=0 db_imports=[]
+
+lms/cli.py  LOC=83 SLOC=69 classes=1 db_imports=[]
+   __init__                     line 13   LOC 4    CC 1   
+   show_search                  line 19   LOC 8    CC 2   
+   show_borrow                  line 28   LOC 4    CC 1   
+   show_return                  line 33   LOC 6    CC 2   
+   show_add_copy                line 40   LOC 4    CC 1   
+   run                          line 46   LOC 19   CC 5   
+   _with_member_and_book        line 66   LOC 5    CC 2   
+   _with_book                   line 72   LOC 4    CC 2   
+   _read_book_id                line 77   LOC 7    CC 2   
+
+lms/database.py  LOC=51 SLOC=39 classes=0 db_imports=[]
+   load_config                  line 27   LOC 4    CC 2   
+   open_database                line 33   LOC 6    CC 3   
+   seed_demo_data               line 41   LOC 11   CC 5   
+
+lms/models.py  LOC=45 SLOC=35 classes=4 db_imports=[]
+
+lms/policy.py  LOC=30 SLOC=21 classes=2 db_imports=[]
+   due_date                     line 22   LOC 2    CC 1   
+   fine_for                     line 25   LOC 3    CC 1   
+
+lms/services.py  LOC=122 SLOC=98 classes=3 db_imports=[]
+   failure                      line 27   LOC 2    CC 1   
+   is_available                 line 38   LOC 2    CC 1   
+   __init__                     line 43   LOC 5    CC 1   
+   search                       line 50   LOC 3    CC 2   
+   borrow                       line 55   LOC 7    CC 2   
+   _borrowing_error             line 63   LOC 5    CC 3   
+   _member_error                line 69   LOC 7    CC 3   
+   _book_error                  line 77   LOC 6    CC 3   
+   _limit_error                 line 84   LOC 4    CC 2   
+   _lend_available_copy         line 89   LOC 8    CC 1   
+   return_book                  line 99   LOC 7    CC 2   
+   _close_loan                  line 107  LOC 8    CC 1   
+   add_copy                     line 117  LOC 6    CC 2   
+
+lms/storage/__init__.py  LOC=1 SLOC=1 classes=0 db_imports=[]
+
+lms/storage/base.py  LOC=98 SLOC=70 classes=4 db_imports=[]
+   find                         line 20   LOC 1    CC 1   
+   add                          line 23   LOC 1    CC 1   
+   find                         line 28   LOC 1    CC 1   
+   search                       line 31   LOC 2    CC 1   
+   add                          line 35   LOC 1    CC 1   
+   add_copy                     line 38   LOC 2    CC 1   
+   find_copy                    line 42   LOC 1    CC 1   
+   find_available_copy          line 45   LOC 2    CC 1   
+   count_copies                 line 49   LOC 2    CC 1   
+   save_copy                    line 53   LOC 1    CC 1   
+   add                          line 58   LOC 1    CC 1   
+   save                         line 61   LOC 1    CC 1   
+   count_active                 line 64   LOC 1    CC 1   
+   find_active                  line 67   LOC 2    CC 1   
+   is_empty                     line 79   LOC 1    CC 1   
+   _commit                      line 82   LOC 1    CC 1   
+   _rollback                    line 85   LOC 1    CC 1   
+   close                        line 88   LOC 1    CC 1   
+   transaction                  line 91   LOC 8    CC 2   
+
+lms/storage/json_backend.py  LOC=179 SLOC=141 classes=4 db_imports=[]
+   _date                        line 23   LOC 2    CC 2   
+   _next_id                     line 27   LOC 2    CC 2   
+   __init__                     line 32   LOC 2    CC 1   
+   find                         line 35   LOC 5    CC 3   
+   add                          line 41   LOC 4    CC 2   
+   __init__                     line 48   LOC 2    CC 1   
+   find                         line 51   LOC 5    CC 3   
+   search                       line 57   LOC 6    CC 4   
+   add                          line 64   LOC 4    CC 2   
+   _copies_of                   line 69   LOC 4    CC 3   
+   add_copy                     line 74   LOC 8    CC 2   
+   find_copy                    line 83   LOC 5    CC 3   
+   find_available_copy          line 89   LOC 5    CC 3   
+   count_copies                 line 95   LOC 3    CC 3   
+   save_copy                    line 99   LOC 4    CC 3   
+   __init__                     line 106  LOC 2    CC 1   
+   _to_row                      line 110  LOC 5    CC 3   
+   _to_loan                     line 117  LOC 5    CC 2   
+   add                          line 123  LOC 5    CC 1   
+   save                         line 129  LOC 5    CC 3   
+   _open_loans_of               line 135  LOC 4    CC 4   
+   count_active                 line 140  LOC 2    CC 1   
+   find_active                  line 143  LOC 7    CC 5   
+   __init__                     line 153  LOC 11   CC 2   
+   is_empty                     line 165  LOC 2    CC 1   
+   _commit                      line 168  LOC 6    CC 1   
+   _rollback                    line 175  LOC 2    CC 1   
+   close                        line 178  LOC 2    CC 1   
+
+lms/storage/sqlite_backend.py  LOC=184 SLOC=151 classes=4 db_imports=['sqlite3']
+   _date                        line 45   LOC 2    CC 2   
+   __init__                     line 50   LOC 2    CC 1   
+   find                         line 53   LOC 5    CC 2   DB SQL=1
+   add                          line 59   LOC 3    CC 1   DB SQL=1
+   __init__                     line 65   LOC 2    CC 1   
+   find                         line 68   LOC 5    CC 2   DB SQL=1
+   search                       line 74   LOC 7    CC 2   DB SQL=1
+   add                          line 82   LOC 3    CC 1   DB SQL=1
+   add_copy                     line 86   LOC 8    CC 1   DB SQL=2
+   _copy                        line 95   LOC 2    CC 2   
+   find_copy                    line 98   LOC 4    CC 1   DB SQL=1
+   find_available_copy          line 103  LOC 5    CC 1   DB SQL=1
+   count_copies                 line 109  LOC 5    CC 1   DB SQL=1
+   save_copy                    line 115  LOC 4    CC 1   DB SQL=1
+   __init__                     line 122  LOC 2    CC 1   
+   _loan                        line 125  LOC 5    CC 2   
+   add                          line 131  LOC 10   CC 2   DB SQL=1
+   save                         line 142  LOC 7    CC 2   DB SQL=1
+   count_active                 line 150  LOC 4    CC 1   DB SQL=1
+   find_active                  line 155  LOC 7    CC 1   DB SQL=1
+   __init__                     line 165  LOC 8    CC 1   DB
+   is_empty                     line 174  LOC 2    CC 1   DB SQL=1
+   _commit                      line 177  LOC 2    CC 1   DB
+   _rollback                    line 180  LOC 2    CC 1   DB
+   close                        line 183  LOC 2    CC 1   
+
+main.py  LOC=21 SLOC=16 classes=0 db_imports=[]
+   main                         line 11   LOC 7    CC 1   
+
+SUMMARY
+   modules                            11
+   loc                                815
+   sloc                               642
+   functions                          100
+   classes                            22
+   cc_total                           171
+   cc_average                         1.71
+   cc_max                             5
+   cc_max_function                    run
+   modules_importing_db               1
+   functions_with_direct_db_access    18
+   db_access_outside_storage_layer    0
+   embedded_sql_statements            16
+   sql_outside_storage_layer          0

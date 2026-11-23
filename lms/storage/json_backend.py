@@ -132,16 +132,19 @@ class JsonLoanRepository(LoanRepository):
             if row["id"] == loan.id:
                 loans[i] = self._to_row(loan)
 
+    def _open_loans_of(self, member_id):
+        """Unreturned loans of a member, oldest first."""
+        return [r for r in sorted(self.store.data["loans"], key=lambda r: r["id"])
+                if r["member_id"] == member_id and not r["returned"]]
+
     def count_active(self, member_id):
-        return sum(1 for r in self.store.data["loans"]
-                   if r["member_id"] == member_id and not r["returned"])
+        return len(self._open_loans_of(member_id))
 
     def find_active(self, member_id, book_id):
         copy_ids = {r["id"] for r in self.store.data["copies"]
                     if r["book_id"] == book_id}
-        for row in sorted(self.store.data["loans"], key=lambda r: r["id"]):
-            if (row["member_id"] == member_id and not row["returned"]
-                    and row["copy_id"] in copy_ids):
+        for row in self._open_loans_of(member_id):
+            if row["copy_id"] in copy_ids:
                 return self._to_loan(row)
         return None
 

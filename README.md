@@ -1,57 +1,78 @@
-# SE431 – Library Management System (Maintenance & Evolution Project)
+# SE431 – Library Management System: Maintenance & Evolution
 
-Team: Samy Benghanem, Omar
+Team: **Samy Benghanem**, **Omar** – SE431 Software Maintenance and
+Evolution, Fall 2026.
 
-This repository records the evolution of a ~100 LOC legacy Library Management
-System through program comprehension, maintenance, refactoring, reuse analysis
-and quality evaluation.
+This repository records how a ~100 LOC legacy Library Management System was
+understood, maintained, refactored, analysed for reuse and evaluated. Each
+project phase is one commit (and one tag), so the history shows the
+evolution step by step.
 
-## Version 01 – Initial legacy system
+| Commit | Tag | Content |
+|---|---|---|
+| 01 – Initial legacy system | `v1-legacy` | original code + characterization tests |
+| 02 – Program comprehension analysis | `v2-analysis` | `docs/phase1_comprehension.md`, diagrams, baseline metrics |
+| 03 – Maintenance Request incorporation | `v3-maintenance` | MR-01 multiple copies, MR-02 replaceable storage |
+| 04 – Refactor borrowing module | `v4-refactor` | `borrow()` and 3 more refactorings |
+| 05 – Equipment Borrowing System analysis for re-use | `v5-reuse-analysis` | `docs/phase4_reuse.md` |
+| 06 – Final reengineered system | `v6-final` | quality evaluation, final clean-up, diagrams in draw.io |
 
-* `legacy/library_legacy.py` – the original system, unchanged in behaviour.
-  (The copy we received had lost its indentation and the `__name__` guard when
-  pasted as text; both were restored so the program runs. No logic changed.)
-* `tests/test_behaviour.py` – characterization tests that pin down what the
-  legacy system currently does, mapped to requirements R1–R6.
-* `tests/test_legacy_defects.py` – defects found while reading the code.
+Look at any version with `git checkout v3-maintenance` (back with
+`git checkout main`).
 
-Run the system: `python legacy/library_legacy.py`
-Run the tests:  `python -m pytest`
+## Running the system
 
-## Version 02 – Program comprehension analysis
+Requires Python 3.8+ only – no extra packages.
 
-* `docs/phase1_comprehension.md` – requirements trace, business rules,
-  schema, architecture, responsibility table, dependency analysis, code
-  smells, defects and baseline metrics.
-* `docs/diagrams/` – Mermaid sources (`.mmd`) and rendered images.
-* `tools/metrics.py` – metrics script (LOC, functions, classes, cyclomatic
-  complexity, DB dependencies). Baseline: `docs/metrics/legacy_metrics.txt`.
+```bash
+python main.py                      # final system
+python legacy/library_legacy.py     # original legacy system
+```
 
-## Version 03 – Maintenance requests MR-01 and MR-02
+Choose the storage implementation in `config.ini`:
+`backend = sqlite` (file `lms.db`) or `backend = json` (file `lms.json`).
 
-* **MR-01 (multiple copies)** – a book (title) now has one or more physical
-  copies (`book_copies`); a loan is for one copy; the fine is stored.
-* **MR-02 (replace the database implementation)** – all data access moved
-  behind repository interfaces (`lms/storage/base.py`) with two
-  interchangeable implementations: SQLite (`lms.db`) and a JSON file
-  (`lms.json`). Choose one line in `config.ini`: `backend = sqlite | json`.
-* `tools/migrate_legacy_db.py` copies data from the legacy `library.db`.
-* Analysis and design: `docs/phase2_maintenance.md`.
+Migrate data from a legacy `library.db`:
+`python tools/migrate_legacy_db.py library.db`
 
+## Tests and metrics
 
-## Version 04 – Refactored borrowing module
+```bash
+pip install pytest
+python -m pytest                                  # 95 tests
+python tools/metrics.py legacy/library_legacy.py  # legacy metrics
+python tools/metrics.py lms main.py               # final metrics
+```
 
-* R1 `borrow()` decomposed into small steps (`lms/services.py`)
-* R2 rules as named values: `LoanPolicy`, `MemberStatus` (`lms/policy.py`)
-* R3 business logic separated from the console UI (`lms/cli.py`);
-  non-numeric input no longer crashes the program
-* R4 `LibraryService(db, policy, clock)` with injected dependencies
-* Details: `docs/phase3_refactoring.md`
+## Structure
 
-Run the system: `python main.py`
-
-## Version 05 – Equipment Borrowing System analysis for reuse
-
-* `docs/phase4_reuse.md` – common and variable features of the LMS and an
-  Equipment Borrowing System, feature model, and a reusable domain
-  architecture (Borrowing Core + variation points).
+```
+legacy/library_legacy.py   original system (kept for comparison)
+main.py                    starts the final system
+config.ini                 storage selection (MR-02)
+lms/
+  cli.py                   presentation layer – ConsoleUI
+  services.py              business layer – LibraryService
+  policy.py                rules – LoanPolicy, MemberStatus
+  models.py                domain objects – Member, Book, BookCopy, Loan
+  database.py              opens the configured storage, demo data
+  storage/
+    base.py                repository interfaces
+    sqlite_backend.py      SQLite implementation (only module with SQL)
+    json_backend.py        JSON-file implementation
+tools/
+  metrics.py               LOC, functions, classes, CC, DB dependencies
+  migrate_legacy_db.py     legacy data -> new storage
+tests/
+  drivers.py               runs the same tests on every version
+  test_behaviour.py        19 characterization tests (R1-R6)
+  test_legacy_defects.py   defects found in the legacy code
+  test_mr01_copies.py      MR-01
+  test_mr02_storage.py     MR-02
+  test_refactoring.py      Phase 3
+docs/
+  phase1_comprehension.md  phase2_maintenance.md  phase3_refactoring.md
+  phase4_reuse.md          phase5_quality.md
+  diagrams/                draw.io sources (.drawio) + exported .png
+  metrics/                 raw metric outputs
+```

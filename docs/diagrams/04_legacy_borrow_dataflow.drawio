@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="04_legacy_borrow_dataflow" name="Data flow of borrow() in the legacy system">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" value="User" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="110" height="525" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="main()" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="190" y="10" width="110" height="525" as="geometry" />
+        </mxCell>
+        <mxCell id="borrow" value="borrow()" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="360" y="10" width="120" height="525" as="geometry" />
+        </mxCell>
+        <mxCell id="dbl" value="library.db" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="570" y="10" width="120" height="525" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="not found / not ACTIVE:&lt;br&gt;print error, return False" style="shape=note;whiteSpace=wrap;html=1;size=10;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="257" y="190" width="150" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="not found / unavailable:&lt;br&gt;print error, return False" style="shape=note;whiteSpace=wrap;html=1;size=10;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="257" y="278" width="150" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="count &amp;gt;= 3: print&lt;br&gt;&quot;Borrowing limit reached&quot;" style="shape=note;whiteSpace=wrap;html=1;size=10;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="257" y="366" width="150" height="36" as="geometry" />
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e1" value="choice 2, member ID, book ID" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" y="82" as="sourcePoint" />
+            <mxPoint x="245" y="82" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e2" value="borrow(db, member_id, book_id)" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="245" y="116" as="sourcePoint" />
+            <mxPoint x="420" y="116" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e3" value="SELECT id, status FROM members" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="152" as="sourcePoint" />
+            <mxPoint x="630" y="152" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;verticalAlign=bottom;" id="e4" value="member row" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="630" y="182" as="sourcePoint" />
+            <mxPoint x="420" y="182" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e5" value="SELECT available FROM books" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="240" as="sourcePoint" />
+            <mxPoint x="630" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;verticalAlign=bottom;" id="e6" value="book row" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="630" y="270" as="sourcePoint" />
+            <mxPoint x="420" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e7" value="SELECT COUNT(*) of active loans" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="328" as="sourcePoint" />
+            <mxPoint x="630" y="328" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;verticalAlign=bottom;" id="e8" value="count" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="630" y="358" as="sourcePoint" />
+            <mxPoint x="420" y="358" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e9" value="INSERT loan (due = today + 14 days)" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="416" as="sourcePoint" />
+            <mxPoint x="630" y="416" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e10" value="UPDATE books SET available = 0" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="446" as="sourcePoint" />
+            <mxPoint x="630" y="446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;" id="e11" value="COMMIT" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="476" as="sourcePoint" />
+            <mxPoint x="630" y="476" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="html=1;rounded=0;endArrow=classic;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;verticalAlign=bottom;" id="e12" value="print &quot;Book borrowed. Due: &amp;lt;date&amp;gt;&quot;, return True" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="512" as="sourcePoint" />
+            <mxPoint x="75" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
